@@ -188,9 +188,12 @@ export const chapterFormatting = css`
     }
   }
 
+  ${'' /* Inline code; not the code of a snippet that sits in a list item or a callout. */}
   p code,
-  li code,
-  .aside code {
+  li > code,
+  li :not(pre) > code,
+  .aside > code,
+  .aside :not(pre) > code {
     padding-inline: 6px;
     border-radius: 4px;
     background-color: ${color.light};
@@ -233,13 +236,12 @@ export const chapterFormatting = css`
       margin-top: 1em;
     }
   }
+  ${'' /* An aside is rendered as a Callout, which owns the box; these are its content's edges. */}
   .aside {
-    font-size: ${typography.size.s3}px;
-    color: ${color.darker};
-    background: #f8fafc;
-    border-radius: ${styles.spacing.borderRadius.small}px;
-    padding: 20px;
-
+    > div:first-of-type {
+      margin-top: 0;
+    }
+    > :last-child,
     p:last-child {
       margin-bottom: 0;
     }
@@ -323,11 +325,9 @@ export const chapterFormatting = css`
     margin: 2em 0;
   }
 
-  ${'' /* Tweak Prism styling */};
-  *:not(pre) > code[class*='language-'],
-  pre[class*='language-'] {
+  ${'' /* Tweak Prism styling. Code blocks sit in a snippet box, which owns their frame. */};
+  *:not(pre) > code[class*='language-'] {
     background: ${color.lighter};
-    margin: 2em 0;
   }
 
   code[class*='language-'],
@@ -342,52 +342,6 @@ export const chapterFormatting = css`
 
   .aside code {
     font-size: ${typography.size.s3 - 2}px;
-  }
-
-  .gatsby-code-title {
-    margin-top: 2em;
-    border-bottom: 1px solid ${color.border};
-    padding: 1rem;
-    font-size: ${typography.size.s3 - 2}px;
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-    line-height: 1;
-    background: ${color.lighter};
-    color: ${color.mediumdark};
-  }
-
-  .gatsby-code-title + pre[class*='language-'] {
-    margin-top: 0;
-  }
-
-  ${'' /* The copy button's header bar takes the code block's place in the rhythm. */};
-  .gatsby-code-button-container {
-    margin-top: 2em;
-  }
-
-  .gatsby-code-button-container + pre[class*='language-'] {
-    margin-top: 0;
-  }
-
-  ${
-    '' /* After a title bar the copy button joins the title's row instead of adding a bar of its
-  own: the bar collapses to nothing and the button overflows upwards, centred on the title's last
-  line (the title's 1rem bottom padding and 1px border, less half the button's extra height). The
-  title keeps its right side clear so a long file name wraps before reaching the button. */
-  };
-  .gatsby-code-title:has(+ .gatsby-code-button-container) {
-    padding-right: 100px;
-  }
-
-  .gatsby-code-title + .gatsby-code-button-container {
-    margin-top: 0;
-    height: 0;
-    border: 0;
-    background: none;
-    align-items: flex-end;
-  }
-
-  .gatsby-code-title + .gatsby-code-button-container .gatsby-code-button {
-    margin-bottom: 12px;
   }
 
   blockquote {

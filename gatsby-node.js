@@ -10,6 +10,7 @@ const { createFilePath } = require(`gatsby-source-filesystem`);
 const sourceDXData = require('./src/utils/source-dx-data');
 const getTutorialUpToDate = require('./src/utils/getTutorialUpToDate');
 const config = require('./gatsby-config');
+const { splitChapter } = require('./src/lib/chapterSegments');
 
 const defaultLanguage = 'en';
 const defaultFramework = 'react';
@@ -201,6 +202,25 @@ exports.createSchemaCustomization = ({ actions }) => {
       themeGradientName: String
     }
   `);
+};
+
+// A chapter's HTML, split into the parts ChapterBody renders with components (snippets, tab
+// groups, callouts) and the HTML between them. Done here so that readers do not download and
+// run an HTML parser. Gatsby caches query results: after changing the splitter itself, run
+// `yarn clean` to see the change in chapters that were not edited.
+exports.createResolvers = ({ createResolvers }) => {
+  createResolvers({
+    MarkdownRemark: {
+      segments: {
+        type: 'JSON',
+        resolve: async (source, args, context, info) => {
+          const { resolve: resolveHtml } = info.schema.getType('MarkdownRemark').getFields().html;
+          const html = await resolveHtml(source, {}, context, info);
+          return splitChapter(html ?? '');
+        },
+      },
+    },
+  });
 };
 
 exports.sourceNodes = async ({ actions, createNodeId, createContentDigest }) => {

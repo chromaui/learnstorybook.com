@@ -1,0 +1,7 @@
+{
+  "name": "gatsby-remark-code-snippets",
+  "version": "1.0.0",
+  "description": "Marks up fenced code blocks (language, title, copy text, tab group) for the site's snippet components",
+  "main": "index.js",
+  "license": "MIT"
+}

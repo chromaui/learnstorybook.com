@@ -4298,7 +4298,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/icons@npm:^2.0.2":
+"@storybook/icons@npm:^2.0.2, @storybook/icons@npm:^2.2.0":
   version: 2.2.0
   resolution: "@storybook/icons@npm:2.2.0"
   peerDependencies:
@@ -7508,6 +7508,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"copy-to-clipboard@npm:^3.3.2":
+  version: 3.3.3
+  resolution: "copy-to-clipboard@npm:3.3.3"
+  dependencies:
+    toggle-selection: "npm:^1.0.6"
+  checksum: 10c0/3ebf5e8ee00601f8c440b83ec08d838e8eabb068c1fae94a9cda6b42f288f7e1b552f3463635f419af44bf7675afc8d0390d30876cf5c2d5d35f86d9c56a3e5f
+  languageName: node
+  linkType: hard
+
 "core-js-compat@npm:3.31.0":
   version: 3.31.0
   resolution: "core-js-compat@npm:3.31.0"
@@ -8217,6 +8226,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"domhandler@npm:6.0.1, domhandler@npm:^6.0.0":
+  version: 6.0.1
+  resolution: "domhandler@npm:6.0.1"
+  dependencies:
+    domelementtype: "npm:^3.0.0"
+  checksum: 10c0/8655204dd9612b55813d5880e3e87e134d6dfb2de4bd80f342b3c97f41b167576a8c66c0449c2423999953aedfcda290f7be253a6f9bf71e815afa85f939d44e
+  languageName: node
+  linkType: hard
+
 "domhandler@npm:^4.0.0, domhandler@npm:^4.2.0, domhandler@npm:^4.3.1":
   version: 4.3.1
   resolution: "domhandler@npm:4.3.1"
@@ -8232,15 +8250,6 @@ __metadata:
   dependencies:
     domelementtype: "npm:^2.3.0"
   checksum: 10c0/bba1e5932b3e196ad6862286d76adc89a0dbf0c773e5ced1eb01f9af930c50093a084eff14b8de5ea60b895c56a04d5de8bbc4930c5543d029091916770b2d2a
-  languageName: node
-  linkType: hard
-
-"domhandler@npm:^6.0.0":
-  version: 6.0.1
-  resolution: "domhandler@npm:6.0.1"
-  dependencies:
-    domelementtype: "npm:^3.0.0"
-  checksum: 10c0/8655204dd9612b55813d5880e3e87e134d6dfb2de4bd80f342b3c97f41b167576a8c66c0449c2423999953aedfcda290f7be253a6f9bf71e815afa85f939d44e
   languageName: node
   linkType: hard
 
@@ -10376,16 +10385,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gatsby-remark-code-titles@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "gatsby-remark-code-titles@npm:1.1.0"
-  dependencies:
-    query-string: "npm:~6.0.0"
-    unist-util-visit: "npm:~1.3.0"
-  checksum: 10c0/28dca86b6fc157689acdbc53aaf86be85dc97e6424e3a65bca6824ed38452da9975e0c614aa11067b053a4caedddc2096653675aa517a975bd58b62fc96e23e0
-  languageName: node
-  linkType: hard
-
 "gatsby-remark-copy-linked-files@npm:^6.16.0":
   version: 6.16.0
   resolution: "gatsby-remark-copy-linked-files@npm:6.16.0"
@@ -11338,6 +11337,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"html-dom-parser@npm:8.0.2":
+  version: 8.0.2
+  resolution: "html-dom-parser@npm:8.0.2"
+  dependencies:
+    domhandler: "npm:6.0.1"
+    htmlparser2: "npm:12.0.0"
+  checksum: 10c0/817835d5aeb80df228e1167825a142273561c35bbbfdd57feb8072e5b675158b840d0455d219dc0defeef7adf2d6e05e6581704583df217c58a3086f39866b96
+  languageName: node
+  linkType: hard
+
 "html-entities@npm:^2.1.0, html-entities@npm:^2.3.3":
   version: 2.3.3
   resolution: "html-entities@npm:2.3.3"
@@ -11345,10 +11354,40 @@ __metadata:
   languageName: node
   linkType: hard
 
+"html-react-parser@npm:^6.1.10":
+  version: 6.1.10
+  resolution: "html-react-parser@npm:6.1.10"
+  dependencies:
+    domhandler: "npm:6.0.1"
+    html-dom-parser: "npm:8.0.2"
+    react-property: "npm:2.0.2"
+    style-to-js: "npm:2.0.2"
+  peerDependencies:
+    "@types/react": 0.14 || 15 || 16 || 17 || 18 || 19
+    react: 0.14 || 15 || 16 || 17 || 18 || 19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/79a6051c15519f391f7cf85100f1e8d4fc620261b011c0fb50041e350b03b1349067f7a8e3caacbea6193d0465ba801649fa0a47a4876017152987be0ac6af63
+  languageName: node
+  linkType: hard
+
 "html-void-elements@npm:^1.0.0":
   version: 1.0.5
   resolution: "html-void-elements@npm:1.0.5"
   checksum: 10c0/97b6c108d7d6b31a45deddf95a65eb074bd0f358b55a61f3a031e055812eec368076ca23f0181674c5212166168988f35312756a3b376490e31e73d9a51f5549
+  languageName: node
+  linkType: hard
+
+"htmlparser2@npm:12.0.0, htmlparser2@npm:^12.0.0":
+  version: 12.0.0
+  resolution: "htmlparser2@npm:12.0.0"
+  dependencies:
+    domelementtype: "npm:^3.0.0"
+    domhandler: "npm:^6.0.0"
+    domutils: "npm:^4.0.2"
+    entities: "npm:^8.0.0"
+  checksum: 10c0/3fcdce24c06fc4c9c42c8142d6c139104a2c30f901ce046cb0bdeaa8678445294aaf4506569464a5c853c8b1d89609f7306ea133efd966bf703f574a394dcff9
   languageName: node
   linkType: hard
 
@@ -11361,18 +11400,6 @@ __metadata:
     domutils: "npm:^3.2.2"
     entities: "npm:^7.0.1"
   checksum: 10c0/36394e29b80cfcc5e78e0fa4d3aa21fdaac3e6778d23e5c933e625c290987cd9a724a2eb0753ab60ed0c69dfaba0ab115f0ee50fb112fd8f0c4d522e7e0089a2
-  languageName: node
-  linkType: hard
-
-"htmlparser2@npm:^12.0.0":
-  version: 12.0.0
-  resolution: "htmlparser2@npm:12.0.0"
-  dependencies:
-    domelementtype: "npm:^3.0.0"
-    domhandler: "npm:^6.0.0"
-    domutils: "npm:^4.0.2"
-    entities: "npm:^8.0.0"
-  checksum: 10c0/3fcdce24c06fc4c9c42c8142d6c139104a2c30f901ce046cb0bdeaa8678445294aaf4506569464a5c853c8b1d89609f7306ea133efd966bf703f574a394dcff9
   languageName: node
   linkType: hard
 
@@ -11610,6 +11637,13 @@ __metadata:
   version: 0.1.1
   resolution: "inline-style-parser@npm:0.1.1"
   checksum: 10c0/08832a533f51a1e17619f2eabf2f5ec5e956d6dcba1896351285c65df022c9420de61d73256e1dca8015a52abf96cc84ddc3b73b898b22de6589d3962b5e501b
+  languageName: node
+  linkType: hard
+
+"inline-style-parser@npm:0.2.9":
+  version: 0.2.9
+  resolution: "inline-style-parser@npm:0.2.9"
+  checksum: 10c0/1ec6b096dec6b0da02c81082704c03c6c22b3361f98ab61656cce1f18b0eaaded5719011b8581fbc872a6773be4cba8b90b2a01f3f4f2eeec2402f5be6799c80
   languageName: node
   linkType: hard
 
@@ -12540,6 +12574,7 @@ __metadata:
     "@storybook/addon-links": "npm:^10.6.6"
     "@storybook/components-marketing": "npm:3.3.0"
     "@storybook/design-system": "npm:7.15.19"
+    "@storybook/icons": "npm:^2.2.0"
     "@storybook/react-vite": "npm:^10.6.6"
     "@storybook/theming": "npm:^6.5.16"
     "@vitejs/plugin-react": "npm:^6.2.1"
@@ -12547,6 +12582,7 @@ __metadata:
     babel-preset-gatsby: "npm:^3.16.0"
     cheerio: "npm:^1.2.0"
     chromatic: "npm:^18.14.1"
+    copy-to-clipboard: "npm:^3.3.2"
     eslint: "npm:^10.14.0"
     eslint-config-prettier: "npm:^10.1.8"
     eslint-import-resolver-typescript: "npm:^4.4.5"
@@ -12562,12 +12598,13 @@ __metadata:
     gatsby-plugin-plausible: "patch:gatsby-plugin-plausible@npm%3A0.0.7#~/.yarn/patches/gatsby-plugin-plausible-npm-0.0.7-ad2b8de98c.patch"
     gatsby-plugin-sharp: "npm:^5.16.0"
     gatsby-plugin-sitemap: "npm:^6.16.0"
-    gatsby-remark-code-titles: "npm:^1.1.0"
     gatsby-remark-copy-linked-files: "npm:^6.16.0"
     gatsby-remark-images: "npm:^7.16.0"
     gatsby-source-filesystem: "npm:^5.16.0"
     gatsby-transformer-remark: "npm:^6.16.0"
     globals: "npm:^17.14.0"
+    html-react-parser: "npm:^6.1.10"
+    htmlparser2: "npm:^12.0.0"
     husky: "npm:^9.1.7"
     lint-staged: "npm:^17.6.0"
     lodash: "npm:^4.18.1"
@@ -15526,16 +15563,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"query-string@npm:~6.0.0":
-  version: 6.0.0
-  resolution: "query-string@npm:6.0.0"
-  dependencies:
-    decode-uri-component: "npm:^0.2.0"
-    strict-uri-encode: "npm:^2.0.0"
-  checksum: 10c0/dba0400bb534073cb86ab5628ebd1f16833ef84c76ccebf715649cf7d35e5a1a32dd0f34ea62c9587ea59d9c4f75b70cfce31a7372b014384bbf7f9c5242cb6e
-  languageName: node
-  linkType: hard
-
 "queue-microtask@npm:^1.2.2":
   version: 1.2.3
   resolution: "queue-microtask@npm:1.2.3"
@@ -15798,6 +15825,13 @@ __metadata:
   peerDependencies:
     react: 0.14.x || ^15.0.0 || ^16.0.0 || ^17.0.0
   checksum: 10c0/d5dd1d0d4b5a3407134681b42a079fce525c94bce892ad177515d54a8cf64203eecbc30231476367e916aaff91221f5b6abd5afc207a86c698f35b7254178488
+  languageName: node
+  linkType: hard
+
+"react-property@npm:2.0.2":
+  version: 2.0.2
+  resolution: "react-property@npm:2.0.2"
+  checksum: 10c0/27a3dfa68d29d45fc3582552715203291d26c6f1b228fdb6775e7ca19b10753141dbe98a0aa3a4da745b39fcd7427dc2d623055e63742062231ee18692a6f0fa
   languageName: node
   linkType: hard
 
@@ -17428,6 +17462,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"style-to-js@npm:2.0.2":
+  version: 2.0.2
+  resolution: "style-to-js@npm:2.0.2"
+  dependencies:
+    style-to-object: "npm:2.0.2"
+  checksum: 10c0/4a25069f451c2a6fe3fb20daf46d4585547734280d0711c53df8d34e6c4f08e28c6fef099f24eb1d6435d39d1f8c74df2950f19cfea0ea073b8c000713f8b310
+  languageName: node
+  linkType: hard
+
+"style-to-object@npm:2.0.2":
+  version: 2.0.2
+  resolution: "style-to-object@npm:2.0.2"
+  dependencies:
+    inline-style-parser: "npm:0.2.9"
+  checksum: 10c0/112362357d75d16f58985af36927a95f67214b6279ddbb43292a1d030dbda3f8774dee9aa70e9d422ebad07d23de9a8468c265ee915ed7bafc811722a6de2fec
+  languageName: node
+  linkType: hard
+
 "style-to-object@npm:^0.3.0":
   version: 0.3.0
   resolution: "style-to-object@npm:0.3.0"
@@ -18229,13 +18281,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unist-util-is@npm:^2.1.1":
-  version: 2.1.3
-  resolution: "unist-util-is@npm:2.1.3"
-  checksum: 10c0/aca31548f8998e93d4ba4e92302e6686fdd8f6b995cb4851dfe3e709a01efdc0bc7f44955b6d7ec0ea001b72cf109d5711d4ec6d0166a037271f3a55885f01ef
-  languageName: node
-  linkType: hard
-
 "unist-util-is@npm:^4.0.0":
   version: 4.1.0
   resolution: "unist-util-is@npm:4.1.0"
@@ -18315,15 +18360,6 @@ __metadata:
     unist-util-is: "npm:^4.0.0"
     unist-util-visit-parents: "npm:^3.0.0"
   checksum: 10c0/7b11303d82271ca53a2ced2d56c87a689dd518596c99ff4a11cdff750f5cc5c0e4b64b146bd2363557cb29443c98713bfd1e8dc6d1c3f9d474b9eb1f23a60888
-  languageName: node
-  linkType: hard
-
-"unist-util-visit@npm:~1.3.0":
-  version: 1.3.1
-  resolution: "unist-util-visit@npm:1.3.1"
-  dependencies:
-    unist-util-is: "npm:^2.1.1"
-  checksum: 10c0/8f21b6e6a4e472dbe8a12ebc2b0bc9c23b95b5479ed21e992d7285ebcef0ba272a9fd0a5e191920b6097a7c39ba688c5b8bfa1075ae4cc7cf9ab32adb5ddf518
   languageName: node
   linkType: hard
 

@@ -6,24 +6,26 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { chapterFormatting } from '../../styles/formatting';
 import CodeTabs from './CodeTabs';
 
-// The chapter's content styles, which give code titles and code blocks their look on the site.
+// The chapter's content styles, which code blocks inherit on the site.
 const Content = styled.div`
   ${chapterFormatting};
 `;
 
-// What the remark plugins emit for a fence: the copy button (wired up by the code-buttons
-// plugin's client entry, which .storybook/preview.js installs) and the highlighted code.
-let toasterId = 0;
-const snippet = (command) => {
-  toasterId += 1;
-  return `<div class="gatsby-code-button-container"><button type="button" class="gatsby-code-button" data-toaster-id="${toasterId}" aria-live="polite" onclick="copyToClipboard(\`${command}\`, \`${toasterId}\`)">Copy</button></div>
-<pre><code class="language-sh">${command}</code></pre>`;
-};
+// A tab as src/lib/chapterSegments.js reads it out of a chapter: the fence's metadata and its
+// rendered code.
+const tab = (id, command, extra = {}) => ({
+  id,
+  language: 'sh',
+  title: null,
+  copy: command,
+  html: `<pre><code class="language-sh">${command}</code></pre>`,
+  ...extra,
+});
 
 const packageManagerTabs = [
-  { id: 'npm', html: snippet('npx storybook init') },
-  { id: 'pnpm', html: snippet('pnpm dlx storybook init') },
-  { id: 'yarn', html: snippet('yarn dlx storybook init') },
+  tab('npm', 'npx storybook init'),
+  tab('pnpm', 'pnpm dlx storybook init'),
+  tab('yarn', 'yarn dlx storybook init'),
 ];
 
 export default {
@@ -65,13 +67,17 @@ Default.args = { activeTab: 'npm' };
 export const SecondTabActive = Story.bind({});
 SecondTabActive.args = { activeTab: 'pnpm' };
 
-export const WithCodeTitle = Story.bind({});
-WithCodeTitle.args = {
-  activeTab: 'npm',
-  tabs: packageManagerTabs.map((tab) => ({
-    ...tab,
-    html: `<div class="gatsby-code-title">.github/workflows/chromatic.yml</div>\n${tab.html}`,
-  })),
+export const WithCodeTitles = Story.bind({});
+WithCodeTitles.args = {
+  group: 'language',
+  activeTab: 'js',
+  tabs: [
+    tab('js', 'export default { stories: [] };', { language: 'js', title: '.storybook/main.js' }),
+    tab('ts', 'export default { stories: [] } satisfies StorybookConfig;', {
+      language: 'ts',
+      title: '.storybook/main.ts',
+    }),
+  ],
 };
 
 export const WithLabels = Story.bind({});
@@ -79,9 +85,23 @@ WithLabels.args = {
   group: 'framework',
   activeTab: 'react',
   tabs: [
-    { id: 'react', label: 'React', html: snippet('npx create-react-app') },
-    { id: 'react-native', label: 'React Native', html: snippet('npx react-native init') },
+    tab('react', 'npx create-react-app', { label: 'React' }),
+    tab('react-native', 'npx react-native init', { label: 'React Native' }),
   ],
+};
+
+export const WithoutCopy = Story.bind({});
+WithoutCopy.args = {
+  activeTab: 'npm',
+  tabs: packageManagerTabs.map((item) => ({ ...item, copy: null })),
+};
+
+export const UnknownActiveTab = Story.bind({});
+UnknownActiveTab.args = { activeTab: 'bun' };
+UnknownActiveTab.play = async ({ canvasElement }) => {
+  // An id the group lacks shows the first tab.
+  const canvas = within(canvasElement);
+  await expect(canvas.getByRole('tab', { name: 'npm' })).toHaveAttribute('aria-selected', 'true');
 };
 
 export const ClickingATab = Story.bind({});
@@ -114,6 +134,16 @@ KeyboardNavigation.play = async ({ canvasElement }) => {
   await expect(canvas.getByRole('tab', { name: 'npm' })).toHaveFocus();
 };
 
+export const TabsLabelTheirPanels = Story.bind({});
+TabsLabelTheirPanels.args = { activeTab: 'npm' };
+TabsLabelTheirPanels.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  await expect(canvas.getByRole('tablist', { name: 'packageManager' })).toBeInTheDocument();
+  const selected = canvas.getByRole('tab', { name: 'npm' });
+  const panel = canvas.getByRole('tabpanel', { name: 'npm' });
+  await expect(selected).toHaveAttribute('aria-controls', panel.id);
+};
+
 export const TabOrder = Story.bind({});
 TabOrder.args = { activeTab: 'npm' };
 TabOrder.play = async ({ canvasElement }) => {
@@ -121,7 +151,7 @@ TabOrder.play = async ({ canvasElement }) => {
   canvas.getByRole('tab', { name: 'npm' }).focus();
   await userEvent.tab();
 
-  // The panel is not a stop of its own: Tab goes straight to the visible tab's copy button.
+  // The panel is not a stop of its own: Tab goes straight from the tabs to the copy button.
   await expect(canvas.getByRole('button', { name: 'Copy' })).toHaveFocus();
   await expect(canvas.getByRole('tabpanel')).not.toHaveAttribute('tabindex');
 };
@@ -133,45 +163,47 @@ CopyingTheActiveTab.play = async ({ canvasElement }) => {
   const button = canvas.getByRole('button', { name: 'Copy' });
   await userEvent.click(button);
 
-  await expect(button).toHaveTextContent('Copied');
-  await expect(button).toHaveClass('copied');
-  await expect(button.querySelector('svg')).toBeInTheDocument();
+  await expect(button).toHaveAccessibleName('Copied');
   await expect(button).toHaveFocus();
 
   // Then it goes back to offering a copy.
-  await waitFor(() => expect(button).toHaveTextContent(/^\s*Copy\s*$/), { timeout: 5000 });
-  await expect(button).not.toHaveClass('copied');
+  await waitFor(() => expect(button).toHaveAccessibleName('Copy'), { timeout: 3000 });
+};
+
+export const SwitchingTabsAfterCopying = Story.bind({});
+SwitchingTabsAfterCopying.args = { activeTab: 'npm' };
+SwitchingTabsAfterCopying.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  await userEvent.click(canvas.getByRole('button', { name: 'Copy' }));
+  await expect(canvas.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+
+  // "Copied" was about npm's command; the newly shown tab has not been copied.
+  await userEvent.click(canvas.getByRole('tab', { name: 'pnpm' }));
+  await expect(canvas.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+  await expect(canvas.queryByRole('button', { name: 'Copied' })).toBeNull();
 };
 
 const rect = (element) => element.getBoundingClientRect();
-const overlap = (a, b) =>
-  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-export const CopyButtonPlacement = Story.bind({});
-CopyButtonPlacement.args = { activeTab: 'npm' };
-CopyButtonPlacement.play = async ({ canvasElement }) => {
+export const TitleRowFollowsTheActiveTab = Story.bind({});
+TitleRowFollowsTheActiveTab.args = WithCodeTitles.args;
+TitleRowFollowsTheActiveTab.play = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
+  await expect(canvas.getByText('.storybook/main.js')).toBeVisible();
+  await expect(canvasElement.querySelector('svg[data-language-icon="js"]')).toBeInTheDocument();
+
+  await userEvent.click(canvas.getByRole('tab', { name: 'ts' }));
+  const title = canvas.getByText('.storybook/main.ts');
+  await expect(title).toBeVisible();
+  await expect(canvas.queryByText('.storybook/main.js')).toBeNull();
+  await expect(canvasElement.querySelector('svg[data-language-icon="ts"]')).toBeInTheDocument();
+
+  // One copy button for the group, in the title's row, below the tabs and above the code.
   const button = rect(canvas.getByRole('button', { name: 'Copy' }));
+  const tabs = rect(canvas.getByRole('tablist'));
   const code = rect(canvasElement.querySelector('[role=tabpanel]:not([hidden]) pre'));
-  const strip = rect(canvas.getByRole('tablist'));
-
-  // The button lives in the tab strip's row, never over the code.
-  await expect(overlap(button, code)).toBe(false);
-  await expect(button.top).toBeGreaterThanOrEqual(strip.top);
-  await expect(button.bottom).toBeLessThanOrEqual(strip.bottom);
-};
-
-export const CopyButtonPlacementWithCodeTitle = Story.bind({});
-CopyButtonPlacementWithCodeTitle.args = WithCodeTitle.args;
-CopyButtonPlacementWithCodeTitle.play = async ({ canvasElement }) => {
-  const canvas = within(canvasElement);
-  const panel = canvasElement.querySelector('[role=tabpanel]:not([hidden])');
-  const button = rect(canvas.getByRole('button', { name: 'Copy' }));
-  const code = rect(panel.querySelector('pre'));
-  const title = rect(panel.querySelector('.gatsby-code-title'));
-
-  // A titled tab keeps its button in the title bar's row.
-  await expect(overlap(button, code)).toBe(false);
-  await expect(button.top).toBeGreaterThanOrEqual(title.top);
-  await expect(button.bottom).toBeLessThanOrEqual(title.bottom);
+  await expect(button.top).toBeGreaterThanOrEqual(tabs.bottom);
+  await expect(button.bottom).toBeLessThanOrEqual(code.top);
+  await expect(button.top).toBeLessThan(rect(title).bottom);
+  await expect(button.bottom).toBeGreaterThan(rect(title).top);
 };

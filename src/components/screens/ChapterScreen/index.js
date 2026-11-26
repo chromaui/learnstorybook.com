@@ -60,7 +60,7 @@ const Description = styled.div`
 function Chapter({
   data: {
     currentPage: {
-      html,
+      segments,
       frontmatter: { commit, title, description },
       fields: { framework, guide, language, slug, chapter, tutorialUpToDate },
     },
@@ -131,7 +131,7 @@ function Chapter({
               .
             </div>
           )}
-          <ChapterBody html={html} />
+          <ChapterBody segments={segments} />
           <ChapterLinks
             codeGithubUrl={codeGithubUrl}
             commit={commit}
@@ -163,7 +163,7 @@ Chapter.propTypes = {
         title: PropTypes.string,
         description: PropTypes.string,
       }).isRequired,
-      html: PropTypes.string.isRequired,
+      segments: ChapterBody.propTypes.segments,
     }).isRequired,
     currentGuide: PropTypes.shape({
       frontmatter: PropTypes.shape({
@@ -253,7 +253,7 @@ export function Head(props) {
 export const query = graphql`
   query ChapterQuery($framework: String, $language: String, $slug: String!, $guide: String!) {
     currentPage: markdownRemark(fields: { slug: { eq: $slug } }) {
-      html
+      segments
       frontmatter {
         title
         description

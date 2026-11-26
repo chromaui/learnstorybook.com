@@ -13,7 +13,7 @@ export const Default = Story.bind({});
 Default.args = {
   data: {
     currentPage: {
-      html: '<div>The html</div>',
+      segments: [{ type: 'html', html: '<div>The html</div>' }],
       frontmatter: {
         commit: '123456789',
         title: 'Chapter Title',
@@ -113,7 +113,7 @@ TutorialNotUpdated.args = {
   data: {
     ...Default.args.data,
     currentPage: {
-      html: '<div>The html</div>',
+      segments: [{ type: 'html', html: '<div>The html</div>' }],
       frontmatter: {
         commit: '123456789',
         title: 'Chapter Title',

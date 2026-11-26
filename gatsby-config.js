@@ -93,13 +93,9 @@ module.exports = {
       resolve: `gatsby-transformer-remark`,
       options: {
         plugins: [
-          // Custom plugins live in /plugins. Code tabs run first so that the copy button and the
-          // code title the next plugins add to a fence end up inside its tab.
-          `gatsby-remark-code-tabs`,
-          // Titles before buttons: a titled fence then renders as title bar, copy button, code,
-          // and the button can sit in the title bar's row.
-          `gatsby-remark-code-titles`,
-          `gatsby-remark-code-buttons-with-diff-support`,
+          // Custom plugins live in /plugins. This one marks up every fence (language, title,
+          // copy text, tab group) for the snippet components ChapterBody renders.
+          `gatsby-remark-code-snippets`,
           `gatsby-remark-copy-linked-files`,
           {
             resolve: `gatsby-remark-images`,

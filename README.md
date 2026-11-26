@@ -246,7 +246,7 @@ The short commit hash that maps to the commit on the code example repo for this 
 
 Fenced code blocks take options after the language, in two places that can be combined.
 
-A `:key=value` query on the language drives the copy button and the title bar: `clipboard=false` hides the copy button, `title=src/App.js` adds a title bar.
+Every block renders in a box with a title row and a copy button. A `:key=value` query on the language drives that row: `clipboard=false` hides the copy button, `title=src/App.js` shows the file name. The language picks the icon (JS, TS or shell); a `diff` block borrows the icon of the file in its title and copies the resulting code.
 
 A `key=value` after a space turns adjacent blocks into one tabbed snippet. The key names the group and the value names the tab. Readers pick a tab once, and every snippet of that group across the site follows their choice, which is remembered between visits:
 
@@ -264,7 +264,25 @@ yarn dlx storybook init
 ```
 ````
 
-Any key works (`framework=vue`, `language="TypeScript"`); tabs appear in the order written, and a value with spaces needs quotes.
+Any key works (`framework=vue`, `language="TypeScript"`); tabs appear in the order written, and a value with spaces needs quotes. Two tabs of one group cannot share a value.
+
+### Callouts
+
+An element with the `aside` class renders as a callout. A second class picks the variant: `neutral` (the default), `positive`, `info`, `warning` or `prompt`. Leave blank lines around the content to write markdown inside it:
+
+```markdown
+<div class="aside warning" data-title="Breaking change">
+
+This API was removed in 9.0. Run the [codemod](https://storybook.js.org/docs) to migrate.
+
+</div>
+
+<div class="aside prompt">
+Add stories for every state of the Button component.
+</div>
+```
+
+`info` and `warning` come with an icon; `data-icon="✅"` sets or replaces it, and `data-title` adds a bold title. A `prompt` callout has a button that copies its text; `data-action-label` renames that button. On any variant, `data-action-label` with `data-action-copy="text to copy"` or `data-action-href="/a/link"` adds a button of your own.
 
 ## Current Guide Status
 

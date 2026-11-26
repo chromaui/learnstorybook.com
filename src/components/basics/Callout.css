@@ -1,0 +1,38 @@
+/* The rotating gradient border of the prompt callout, as on the Storybook docs (storybookjs/web,
+   packages/ui/src/styles.css). Plain CSS because the angle is animated through a registered
+   custom property, and @property only works at the top level of a stylesheet. Browsers without
+   @property show the gradient still. */
+@property --callout-gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes callout-gradient-rotate {
+  from {
+    --callout-gradient-angle: 0deg;
+  }
+  to {
+    --callout-gradient-angle: 360deg;
+  }
+}
+
+.callout-gradient {
+  animation: 8s callout-gradient-rotate linear infinite;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--callout-bg), var(--callout-bg)) padding-box,
+    conic-gradient(
+        from var(--callout-gradient-angle),
+        rgb(71 145 255 / 1),
+        rgb(255 71 133 / 1),
+        rgb(71 145 255 / 1)
+      )
+      border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .callout-gradient {
+    animation: none;
+  }
+}
