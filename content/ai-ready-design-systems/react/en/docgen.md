@@ -1,7 +1,7 @@
 ---
 title: 'Docgen'
 tocTitle: 'Docgen'
-description: 'Understand how different types of context support agentic workflows'
+description: 'The best-in-class way to teach agents about component API'
 ---
 
 The first building block of UI context is component APIs. Even for well-known libraries like Base UI, agents need access to an up-to-date API to correctly use components. Agents usually verify API by reading source files, wasting input tokens.
@@ -28,10 +28,8 @@ This effect is easily explained. Codebase exploration loads entire files (and, s
 We confirmed the benefits of docgen for agents in a broader evaluation of Storybook MCP against [Mealdrop](https://mealdrop.vercel.app/), a food delivery app, using the [Droppy Design System](https://github.com/storybookjs/droppy-ds). We tested six UI creation and bug fixing workflows on Mealdrop, using various combinations of Storybook content and comparing to workflows without Storybook MCP.
 
 <div class="TODO">LINK: See Chapter XXXXXXXXXXXXXXXXXX for more details on our eval methodology.</div>
-<div class="TODO">Harmonise wording: workflows VS prompts</div>
-<div class="TODO">Harmonise wording: UI generation VS UI creation</div>
 
-We found docgen contributes to reducing the cost of agentic workflows by an average of 8.8% (p = 0.011) regardless of the amount of accompanying documentation and stories. The effect is stronger for UI generation prompts than bug fixing prompts, at an average of 12% (p = 0.003).
+We found docgen reduces the cost of agentic workflows by an average of 8.8% (p = 0.011) regardless of the amount of accompanying documentation and stories. The effect is stronger for UI generation prompts than bug fixing prompts, at an average of 12% (p = 0.003).
 
 In one of the prompts we tested, we asked agents to add an entire 'Order history' page to Mealdrop. That prompt involved a lot of component discovery and selection decisions. With only docgen information available, Storybook MCP cut agentic workflow duration by 22% (p = 9×10⁻⁵) and cost by 28% (p = 3×10⁻⁴) compared to the same workflow without MCP.
 

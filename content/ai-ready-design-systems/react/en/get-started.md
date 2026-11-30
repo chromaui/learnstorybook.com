@@ -6,9 +6,9 @@ description: 'Learn how to use Storybook MCP and skills to provide context to yo
 
 Coding agents, like human developers, write better code when they have access to all relevant information. Brand guidelines, design principles, reusable components all help agents produce higher-quality UI that feels at home in your app. Coding agents, like human developers, need to learn your components' APIs, recommended patterns, when to use which component, and so on.
 
-Design systems are where a lot of this information lives. They contain reusable components with usage instructions, brand and UX guidelines, design tokens, accessibility guidance and technical requirements for developers to use the system. By giving coding agents access to that context, you can elevate the quality of their work.
+Design systems are where this information lives. By giving agents access to your design system, and the technical documentation human developers would need, you can elevate the quality agents' work. The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/latest/getting-started/intro) and [agent skills](https://agentskills.io/home) are industry standard methods for providing context to coding agents. With Storybook, you can document your components and guidelines and forward all your design system context to agents in a breeze. Storybook provides both an MCP server, that you can publish for free on Chromatic, and agent skills.
 
-The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/latest/getting-started/intro) and [agent skills](https://agentskills.io/home) are industry standard methods for providing context to coding agents. With Storybook, you can document both your components and guidelines, and forward all of that knowledge to agents in a breeze. Storybook provides both an MCP server, that you can publish for free on Chromatic, and agent skills.
+<div class="aside prompt" data-action-copy="TODO TODO TODO. Read the guide starting at HTTPS://URL, follow the next pages in the guide, and make the design system in this repository AI-ready. Install Storybook if it's missing, then guide the install in setting up Storybook's agent skills for local development, Chromatic-published MCP for third-party users, and then help the user reorganise their content to match the best practice highlighted in this guide.">Too busy? Pass this article to your agent to improve your design system!</div>
 
 <div class="TODO">Add key results from the agentic eval about Storybook's performance benefits.</div>
 
@@ -44,9 +44,11 @@ pnpx --allow-build=esbuild skills add storybookjs/skills --yes --copy --agent op
 yarn exec skills add storybookjs/skills --yes --copy --agent opencode
 ```
 
-<p class="aside">
-ℹ️ The following frameworks support Storybook's AI features: Angular, React (including Next, Next Vite, TanStack and React Native), Vue (including Nuxt), Svelte, SolidJS and Astro.
-</p>
+<div class="aside info">
+
+The following frameworks support Storybook's AI features: Angular, React (including Next, Next Vite, TanStack and React Native), Vue (including Nuxt), Svelte, SolidJS and Astro.
+
+</div>
 
 We'll see in the next chapters how to optimize your Storybook content and how to exploit Storybooks AI skills. But first, let's ensure your product teams' agents can also reach the stories you wrote.
 
@@ -91,9 +93,11 @@ yarn exec mcp-add --type http --url "https://main--1234567890.chromatic.com/mcp"
 
 The MCP should now be reachable. Developers can check their agent has access to the MCP by asking it to list available components in the design system. The agent should then call the `docs-list` tool from the MCP server.
 
-<p class="aside">
-ℹ️ In some agents like Claude Code, developers must manually approve new MCP servers. Developers should check the MCP server is enabled with their agent's tools in case it is not found.
-</p>
+<div class="aside info">
+
+In some agents like Claude Code, developers must manually approve new MCP servers. Developers should check the MCP server is enabled with their agent's tools in case it is not found.
+
+</div>
 
 ## UI Context Engineering with Storybook
 

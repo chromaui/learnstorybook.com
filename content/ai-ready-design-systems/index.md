@@ -2,8 +2,7 @@
 title: 'AI-ready Design Systems'
 description: 'Prepare your design system content and workflows for coding agents.'
 heroDescription: 'Coding agents are now writing production UI. This guide shows how to give them the context, documentation and feedback they need to build quality UI, aligned with your branding and UX principles, using Storybook as the bridge between your components and your agents.'
-
-overview: 'A DESIGN SYSTEM IS ONLY AS USEFUL TO AN AGENT AS THE CONTEXT IT CAN REACH. THIS GUIDE WALKS THROUGH PREPARING A DESIGN SYSTEM FOR AI TOOLING: EXPOSING COMPONENT KNOWLEDGE THROUGH STORYBOOK, SHAPING DOCUMENTATION AGENTS CAN CONSUME, WIRING TESTS INTO SELF-HEALING LOOPS, AND MEASURING HOW AGENTS ACTUALLY USE WHAT YOU PUBLISH.'
+overview: 'TODO: Write the overview. TODO: Write the overview. TODO: Write the overview. TODO: Write the overview. TODO: Write the overview. TODO Harmonise wording: workflows VS prompts. TODO Harmonise wording: UI generation VS UI creation'
 order: 2
 themeColor: '#EA580C'
 themeGradientName: 'sunrise'

@@ -1,6 +1,6 @@
 ---
-title: 'Stories for agents'
-tocTitle: 'Stories for agents'
+title: 'Stories'
+tocTitle: 'Stories'
 description: 'Discover how agents consume stories, and learn what stories work best for them'
 ---
 
@@ -22,11 +22,13 @@ Not all stories provide equal value to agents. In our evaluation, across 600 age
   <figcaption>Share of stories loaded explicitly, inlined by <code>docs-show</code>, or never loaded for 11 Storybook experimental cases. Numbers are averaged across 50 agent runs.</figcaption>
 </figure>
 
-Our data suggests adding more stories does not increase agent performance. But we don't have definitive evidence that it degrades their performance either. You should continue to write stories that cover all aspects of your components that might serve a human being.
+Our data suggests adding more stories does not significantly change agent performance or cost. We recomment writing stories that your team or your design system consumers need, without restriction. Agents won't fetch more stories and incur more costs simply because there are more stories in your Storybook.
 
 ## Why agents fetch stories
 
-Given this disparity in story usefulness, what compels an agent to load a specific story? What kind of information was missing? Using Fable 5.2, we data mined agent reasoning for every tool call, and then grouped agent rationales into open clusters.
+In our evals, we found that a Storybook instance with many stories, even without any documentation, decreased cost by 14.2% (p = 0.006). As we'll see in the next Chapter, adding documentation can further reduce costs. But adopting Storybook and writing a few key stories yields instant benefits to your agents.
+
+What's the minimum set of stories that agents should have access to? What compels an agent to load a specific story? Using Fable 5.2, we data mined agent reasoning for every tool call, and then grouped agent rationales into open clusters. Our story files were written to share API reference stories first, so these did not need to be fetched as much and are likely under-represented in the reasoning below.
 
 We found two reasons dominate why agents reach for stories: agents either want examples of how a component is already used (43%), or they want to learn something they could not deduce from docgen (like default HTML attributes, or behaviour). For some tasks, agents also reach for specialist knowledge like ARIA attributes injected on a component, or examples of ARIA labels. In composition-heavy design systems, we expect anatomy and example stories to take a bigger role as they document how components are wired together.
 

@@ -12,8 +12,6 @@ Because stories render in isolation, you often need to set up [decorators](https
 
 To get started faster, ask your agent to set up Storybook using its own `setup` skill. Paste the following prompt into your agent:
 
-```js
-Run `pnpm exec storybook skills setup` and follow its instructions precisely.
-```
+<div class="aside prompt">Run `pnpm exec storybook skills setup` and follow its instructions precisely.</div>
 
 The `setup` skill analyses
